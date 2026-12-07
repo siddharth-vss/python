@@ -1,6 +1,6 @@
-# Python Unit 1 Programs
+# Python Programming — MCA240102
 
-A collection of Python practice programs and assignments covering core programming concepts from Unit 1.
+A collection of Python practice programs and assignments covering Units 1–4 of the MCA240102 Python Programming course.
 
 ---
 
@@ -9,449 +9,262 @@ A collection of Python practice programs and assignments covering core programmi
 ```
 python/
 ├── main.py
-└── Unit1_Programs/
-    ├── P1_eval_expression.py
-    ├── P2_cricket_scores.py
-    ├── P3_positive_negative.py
-    ├── P4_maximum_three_numbers.py
-    ├── P5_sum_until_zero.py
-    ├── P6_not_divisible.py
-    ├── P7_armstrong_number.py
-    ├── P8_perfect_number.py
-    ├── P9_date_time.py
-    ├── P10_add_days_to_date.py
-    ├── P11_sum_of_series.py
-    ├── P12_char_frequency_file.py
-    ├── P13_hcf_gcd.py
-    ├── P14_swap_first_last_digit.py
-    ├── P15_prime_numbers_upto_n.py
-    ├── P16_sum_odd_numbers.py
-    ├── P17_palindrome_number.py
-    ├── P18_char_frequency_string.py
-    ├── P19_multiplication_table.py
-    ├── P20_power_of_number.py
-    ├── P21_count_digits.py
-    ├── P22_sum_of_powers.py
-    ├── P23_factorial_recursion.py
-    ├── P24_fibonacci_series.py
-    ├── P25_factors_prime_check.py
-    ├── Q1_gross_salary.py
-    ├── Q2_menu_area.py
-    ├── Q3_employee_bonus.py
-    ├── Q4_list_methods.py
-    ├── Q5_tuple_methods.py
-    ├── Q6_dictionary_methods.py
-    ├── Q7_calculator_menu.py
-    ├── Q8_percentage_grade.py
-    ├── A2_Q1_list_operations.py
-    ├── A2_Q2_student_list.py
-    ├── A2_Q3_tuple_operations.py
-    ├── A2_Q4_string_operations.py
-    ├── A2_Q5_string_methods.py
-    ├── A2_Q6_array_operations.py
-    └── sample.txt
+├── README.md
+├── Unit1_Programs/          → Practice (P-series) & Assignment 1 (Q-series)
+│   ├── P1_eval_expression.py
+│   ├── P2_cricket_scores.py
+│   ├── P3_positive_negative.py
+│   ├── P4_maximum_three_numbers.py
+│   ├── P5_sum_until_zero.py
+│   ├── P6_not_divisible.py
+│   ├── P7_armstrong_number.py
+│   ├── P8_perfect_number.py
+│   ├── P9_date_time.py
+│   ├── P10_add_days_to_date.py
+│   ├── P11_sum_of_series.py
+│   ├── P12_char_frequency_file.py
+│   ├── P13_hcf_gcd.py
+│   ├── P14_swap_first_last_digit.py
+│   ├── P15_prime_numbers_upto_n.py
+│   ├── P16_sum_odd_numbers.py
+│   ├── P17_palindrome_number.py
+│   ├── P18_char_frequency_string.py
+│   ├── P19_multiplication_table.py
+│   ├── P20_power_of_number.py
+│   ├── P21_count_digits.py
+│   ├── P22_sum_of_powers.py
+│   ├── P23_factorial_recursion.py
+│   ├── P24_fibonacci_series.py
+│   ├── P25_factors_prime_check.py
+│   ├── Q1_gross_salary.py
+│   ├── Q2_menu_area.py
+│   ├── Q3_employee_bonus.py
+│   ├── Q4_list_methods.py
+│   ├── Q5_tuple_methods.py
+│   ├── Q6_dictionary_methods.py
+│   ├── Q7_calculator_menu.py
+│   ├── Q8_percentage_grade.py
+│   └── sample.txt
+│
+├── Unit2_Programs/          → Assignment 2
+│   ├── A2_Q1_list_operations.py
+│   ├── A2_Q2_student_list.py
+│   ├── A2_Q3_tuple_operations.py
+│   ├── A2_Q4_string_operations.py
+│   ├── A2_Q5_string_methods.py
+│   └── A2_Q6_array_operations.py
+│
+├── Unit3_Programs/          → Assignment 3
+│   ├── A3_Q1_second_largest_smallest.py
+│   ├── A3_Q2_remove_duplicates.py
+│   ├── A3_Q3_list_alias_clone.py
+│   ├── A3_Q4_nested_lists.py
+│   ├── A3_Q5_tuple_max_min_sum.py
+│   ├── A3_Q6_dictionary_operations.py
+│   ├── A3_Q7_sort_dictionary_by_value.py
+│   ├── A3_Q8_merge_dictionaries.py
+│   ├── A3_Q9_tuples_to_dictionary.py
+│   ├── A3_Q10_args_kwargs.py
+│   ├── A3_Q11_factorial_recursion.py
+│   ├── A3_Q12_fibonacci_recursion.py
+│   └── A3_Q13_filter_even_lambda.py
+│
+└── Unit4_Programs/          → Assignment 4
+    ├── A4_Q1_electric_vehicle.py
+    ├── A4_Q2_temperature_class.py
+    ├── A4_Q3_polygon_inheritance.py
+    ├── A4_Q4_savings_account.py
+    ├── A4_Q5_multilevel_inheritance.py
+    ├── A4_Q6_multiple_inheritance_inventory.py
+    ├── A4_Q7_developer_tester.py
+    ├── A4_Q8_laptop_super.py
+    ├── A4_Q9_payment_override.py
+    ├── A4_Q10_duck_typing.py
+    ├── A4_Q11_time_operator_overload.py
+    ├── A4_Q12_shopping_cart_operator.py
+    ├── A4_Q13_transport_fare.py
+    ├── A4_Q14_area_calculator_default_args.py
+    └── A4_Q15_polymorphism_payment.py
 ```
 
 ---
 
 ## 🚀 Getting Started
 
-**Requirements:** Python 3.x — no external libraries needed.
+**Requirements:** Python 3.x — no external libraries needed (except `array` module which is built-in).
 
 ```bash
 # Run any program
 python Unit1_Programs/P1_eval_expression.py
+python Unit3_Programs/A3_Q1_second_largest_smallest.py
 ```
+
+> All programs use hardcoded values and print output directly — no user input required.
 
 ---
 
-## 📘 Practice Programs (P-Series)
+## 📘 Unit 1 — Practice Programs (P-Series)
 
 ### P1 — Evaluate Expression
-**File:** `P1_eval_expression.py`  
-Accepts a math expression as a string from the user and evaluates it at runtime using Python's built-in `eval()` function.
-
+**File:** `Unit1_Programs/P1_eval_expression.py`
+Evaluates a math expression string at runtime using `eval()`.
 ```
-Input:  5 + 3 * 2
-Output: Result = 11
+Input:  5 + 3 * 2       Output: Result = 11
 ```
-
----
 
 ### P2 — Cricket Scores Dictionary
-**File:** `P2_cricket_scores.py`  
-Builds a dictionary of player names mapped to their scores from user input, then retrieves a specific player's score by name.
-
+**File:** `Unit1_Programs/P2_cricket_scores.py`
+Builds a player→score dictionary and retrieves a player's score by name.
 ```
-Input:  Virat → 82, Rohit → 56, Dhoni → 44
-        Search: Rohit
-Output: Rohit scored 56 runs.
+Input:  Virat→82, Rohit→56, Dhoni→44    Output: Rohit scored 56 runs.
 ```
-
----
 
 ### P3 — Positive or Negative
-**File:** `P3_positive_negative.py`  
-Checks whether a given number is positive or negative using an `if-else` statement.
-
-```
-Input:  10      Output: Number is Positive
-Input:  -5      Output: Number is Negative
-```
-
----
+**File:** `Unit1_Programs/P3_positive_negative.py`
+Checks whether a number is positive or negative using `if-else`.
 
 ### P4 — Maximum of Three Numbers
-**File:** `P4_maximum_three_numbers.py`  
-Finds the largest among three user-input integers using chained `if/elif/else` comparisons.
-
-```
-Input:  45, 78, 23
-Output: Maximum number = 78
-```
-
----
+**File:** `Unit1_Programs/P4_maximum_three_numbers.py`
+Finds the largest of three integers using `if/elif/else`.
 
 ### P5 — Sum Until Zero
-**File:** `P5_sum_until_zero.py`  
-Continuously accepts numbers from the user in a loop and accumulates a running sum. Stops and prints the total when the user enters `0`.
-
-```
-Input:  10, 20, 30, 0
-Output: Sum = 60
-```
-
----
+**File:** `Unit1_Programs/P5_sum_until_zero.py`
+Accumulates a running sum in a loop, stops when user enters 0.
 
 ### P6 — Numbers Not Divisible by First 8 Primes
-**File:** `P6_not_divisible.py`  
-Prints all integers from 1 to 1000 that are not divisible by any of: 2, 3, 5, 7, 11, 13, 17, 19.
-
-```
-Output: 1, 23, 29, 31, 37, 41, 43, 47 ... (up to 1000)
-```
-
----
+**File:** `Unit1_Programs/P6_not_divisible.py`
+Prints all integers from 1–1000 not divisible by 2, 3, 5, 7, 11, 13, 17, 19.
 
 ### P7 — Armstrong Number
-**File:** `P7_armstrong_number.py`  
-Checks if a number is an Armstrong number — a number equal to the sum of its digits each raised to the power of the digit count.
-
+**File:** `Unit1_Programs/P7_armstrong_number.py`
+Checks if a number equals the sum of its digits each raised to the power of the digit count.
 ```
-Input:  153     Output: Armstrong Number       (1³ + 5³ + 3³ = 153)
-Input:  100     Output: Not an Armstrong Number
+153 → Armstrong  (1³+5³+3³=153)
 ```
-
----
 
 ### P8 — Perfect Number
-**File:** `P8_perfect_number.py`  
-Checks if a number is perfect — i.e., the sum of its proper divisors (excluding itself) equals the number.
-
+**File:** `Unit1_Programs/P8_perfect_number.py`
+Checks if the sum of proper divisors equals the number.
 ```
-Input:  6       Output: Perfect Number         (1 + 2 + 3 = 6)
-Input:  10      Output: Not a Perfect Number
+6 → Perfect  (1+2+3=6)
 ```
-
----
 
 ### P9 — Date and Time
-**File:** `P9_date_time.py`  
-Displays today's date, current time, and the combined datetime using Python's `datetime` module.
-
-```
-Output:
-Today's Date: 2026-10-07
-Current Time: 22:18:45.123456
-Date and Time: 2026-10-07 22:18:45.123456
-```
-
----
+**File:** `Unit1_Programs/P9_date_time.py`
+Displays today's date, current time, and combined datetime using `datetime` module.
 
 ### P10 — Add Days to Date
-**File:** `P10_add_days_to_date.py`  
-Takes a number of days from the user, adds it to today's date using `timedelta`, and prints the resulting date. Handles month-end and leap year boundaries automatically.
-
-```
-Input:  10
-Output: Today's date: 2026-10-07
-        Date after adding days: 2026-10-17
-```
-
----
+**File:** `Unit1_Programs/P10_add_days_to_date.py`
+Adds N days to today's date using `timedelta`.
 
 ### P11 — Sum of Series (1/2 + 1/3 + ... + 1/N)
-**File:** `P11_sum_of_series.py`  
-Computes the sum of the harmonic-style series: `1/2 + 1/3 + 1/4 + ... + 1/N`.
-
-```
-Input:  5
-Output: Sum of series = 1.2833333333333332
-```
-
----
+**File:** `Unit1_Programs/P11_sum_of_series.py`
+Computes the harmonic-style series sum.
 
 ### P12 — Character Frequency from File
-**File:** `P12_char_frequency_file.py`  
-Writes a sample string to `sample.txt`, reads it back, and counts the frequency of each character into a dictionary. Demonstrates basic file I/O.
-
-```
-Output:
-H : 1   e : 1   l : 3   o : 3   (space) : 3 ...
-```
-
----
+**File:** `Unit1_Programs/P12_char_frequency_file.py`
+Writes a string to `sample.txt`, reads it back, counts character frequency.
 
 ### P13 — HCF / GCD
-**File:** `P13_hcf_gcd.py`  
-Finds the Highest Common Factor (GCD) of two integers using the Euclidean algorithm.
-
-```
-Input:  48, 18
-Output: HCF / GCD = 6
-```
-
----
+**File:** `Unit1_Programs/P13_hcf_gcd.py`
+Finds GCD of two integers using the Euclidean algorithm.
 
 ### P14 — Swap First and Last Digit
-**File:** `P14_swap_first_last_digit.py`  
-Converts a number to a string and swaps its first and last characters. Handles the single-digit edge case gracefully.
-
+**File:** `Unit1_Programs/P14_swap_first_last_digit.py`
+Swaps first and last characters of a number string.
 ```
-Input:  12345
-Output: Number after swapping: 52341
+12345 → 52341
 ```
-
----
 
 ### P15 — Prime Numbers Up to N
-**File:** `P15_prime_numbers_upto_n.py`  
-Prints all prime numbers from 2 to N using nested loop trial division with an `is_prime` flag.
-
-```
-Input:  50
-Output: 2 3 5 7 11 13 17 19 23 29 31 37 41 43 47
-```
-
----
+**File:** `Unit1_Programs/P15_prime_numbers_upto_n.py`
+Prints all primes from 2 to N using trial division.
 
 ### P16 — Sum of Odd Numbers
-**File:** `P16_sum_odd_numbers.py`  
-Finds the sum of all odd numbers from 1 to N using `range(1, n+1, 2)`.
-
-```
-Input:  10
-Output: Sum of odd numbers = 25
-```
-
----
+**File:** `Unit1_Programs/P16_sum_odd_numbers.py`
+Sums all odd numbers from 1 to N using `range(1, n+1, 2)`.
 
 ### P17 — Palindrome Number
-**File:** `P17_palindrome_number.py`  
-Checks if a number is a palindrome by reversing its digits in a `while` loop and comparing with the original.
-
-```
-Input:  121     Output: Palindrome Number
-Input:  123     Output: Not a Palindrome Number
-```
-
----
+**File:** `Unit1_Programs/P17_palindrome_number.py`
+Checks if a number reads the same forwards and backwards.
 
 ### P18 — Character Frequency from String
-**File:** `P18_char_frequency_string.py`  
-Counts the frequency of each character in a user-input string and stores the result in a dictionary.
-
-```
-Input:  hello
-Output: {'h': 1, 'e': 1, 'l': 2, 'o': 1}
-```
-
----
+**File:** `Unit1_Programs/P18_char_frequency_string.py`
+Counts character frequency in a user-input string into a dictionary.
 
 ### P19 — Multiplication Table
-**File:** `P19_multiplication_table.py`  
-Prints the multiplication table (1 to 10) for a given number.
-
-```
-Input:  5
-Output: 5 x 1 = 5
-        5 x 2 = 10  ...  5 x 10 = 50
-```
-
----
+**File:** `Unit1_Programs/P19_multiplication_table.py`
+Prints the 1–10 multiplication table for a given number.
 
 ### P20 — Power of a Number
-**File:** `P20_power_of_number.py`  
-Computes `base ** power` using Python's exponentiation operator.
-
-```
-Input:  base = 2, power = 8
-Output: Result = 256
-```
-
----
+**File:** `Unit1_Programs/P20_power_of_number.py`
+Computes `base ** power`.
 
 ### P21 — Count Digits
-**File:** `P21_count_digits.py`  
-Defines a `count_digits(num)` function that counts the number of digits in an integer by repeatedly floor-dividing by 10 in a `while` loop.
-
-```
-Input:  98765
-Output: Number of digits = 5
-```
-
----
+**File:** `Unit1_Programs/P21_count_digits.py`
+Counts digits in a number using a `while` loop inside `count_digits(num)`.
 
 ### P22 — Sum of Powers (1⁵ + 2⁵ + ... + N⁵)
-**File:** `P22_sum_of_powers.py`  
-Computes the sum of fifth powers: `1^5 + 2^5 + ... + N^5`.
-
-```
-Input:  3
-Output: Sum of 1^5 + 2^5 + ... + 3^5 = 276
-```
-
----
+**File:** `Unit1_Programs/P22_sum_of_powers.py`
+Computes the sum of fifth powers up to N.
 
 ### P23 — Factorial Using Recursion
-**File:** `P23_factorial_recursion.py`  
-Computes the factorial of a number using a recursive function. Base case: `factorial(0) = factorial(1) = 1`.
-
-```
-Input:  5
-Output: Factorial = 120
-```
-
----
+**File:** `Unit1_Programs/P23_factorial_recursion.py`
+Computes factorial recursively. Base case: `n == 0 or n == 1`.
 
 ### P24 — Fibonacci Series
-**File:** `P24_fibonacci_series.py`  
-Prints the first N terms of the Fibonacci sequence using an iterative approach with a triple-variable swap.
-
-```
-Input:  8
-Output: 0 1 1 2 3 5 8 13
-```
-
----
+**File:** `Unit1_Programs/P24_fibonacci_series.py`
+Prints N terms of the Fibonacci sequence iteratively.
 
 ### P25 — Factors and Prime Check
-**File:** `P25_factors_prime_check.py`  
-Defines a `factors(n)` function that returns all divisors of N, then checks primality by testing whether exactly 2 factors exist (1 and itself).
-
-```
-Input:  7       Output: Factors: [1, 7]   → Prime Number
-Input:  12      Output: Factors: [1, 2, 3, 4, 6, 12]   → Not a Prime Number
-```
+**File:** `Unit1_Programs/P25_factors_prime_check.py`
+Returns all divisors of N; checks primality by testing if exactly 2 factors exist.
 
 ---
 
-## 📗 Assignment Programs (Q-Series)
+## 📗 Unit 1 — Assignment 1 (Q-Series)
 
 ### Q1 — Gross Salary Calculator
-**File:** `Q1_gross_salary.py`  
-Calculates gross salary based on tiered HRA and DA percentages depending on the basic salary range.
+**File:** `Unit1_Programs/Q1_gross_salary.py`
 
-| Basic Salary | HRA  | DA  |
-|-------------|------|-----|
-| ≤ ₹10,000   | 20%  | 80% |
-| ≤ ₹20,000   | 25%  | 90% |
-| > ₹20,000   | 30%  | 95% |
-
-```
-Input:  15000
-Output: HRA = 3750.0 | DA = 13500.0 | Gross Salary = 32250.0
-```
-
----
+| Basic Salary | HRA | DA  |
+|-------------|-----|-----|
+| ≤ ₹10,000   | 20% | 80% |
+| ≤ ₹20,000   | 25% | 90% |
+| > ₹20,000   | 30% | 95% |
 
 ### Q2 — Menu-Driven Area Calculator
-**File:** `Q2_menu_area.py`  
-A menu-driven program with 5 options: area of circle, triangle, square, rectangle, and simple interest calculation.
-
-```
-Menu:
-1. Area of Circle       → π × r²
-2. Area of Triangle     → ½ × base × height
-3. Area of Square       → side²
-4. Area of Rectangle    → length × breadth
-5. Simple Interest      → (P × R × T) / 100
-```
-
----
+**File:** `Unit1_Programs/Q2_menu_area.py`
+5 options: Circle, Triangle, Square, Rectangle, Simple Interest.
 
 ### Q3 — Employee Bonus Calculator
-**File:** `Q3_employee_bonus.py`  
-Calculates an employee's bonus based on years of service and adds it to their basic salary.
+**File:** `Unit1_Programs/Q3_employee_bonus.py`
 
 | Years of Service | Bonus |
 |-----------------|-------|
-| < 2 years       | 5%    |
-| 2 – 5 years     | 10%   |
-| 6 – 10 years    | 15%   |
-| > 10 years      | 20%   |
-
-```
-Input:  Salary = 50000, Years = 7
-Output: Bonus = 7500.0 | Gross Salary = 57500.0
-```
-
----
+| < 2 yrs         | 5%    |
+| 2–5 yrs         | 10%   |
+| 6–10 yrs        | 15%   |
+| > 10 yrs        | 20%   |
 
 ### Q4 — List Methods Demo
-**File:** `Q4_list_methods.py`  
-Demonstrates common list operations on a programming languages list: `insert()`, `remove()`, `append()`, `len()`, `pop()`, and `del`.
-
-```
-Original:       ['Python', 'Java', 'C++', 'JavaScript']
-After insert:   ['Python', 'C', 'Java', 'C++', 'JavaScript']
-After remove:   ['Python', 'C', 'Java', 'JavaScript']
-After append:   ['Python', 'C', 'Java', 'JavaScript', 'PHP']
-After pop:      ['Python', 'C', 'Java', 'JavaScript']
-After del:      ['Python', 'Java', 'JavaScript']
-```
-
----
+**File:** `Unit1_Programs/Q4_list_methods.py`
+Demonstrates `insert()`, `remove()`, `append()`, `len()`, `pop()`, `del` on a languages list.
 
 ### Q5 — Tuple Methods Demo
-**File:** `Q5_tuple_methods.py`  
-Demonstrates tuple operations including concatenation to add items, membership check with `in`, `len()`, and index-based access.
-
-```
-languages = ('C++', 'Java', 'PHP')
-After adding: ('React', 'C++', 'Java', 'PHP', 'Java')
-Length: 5  |  First: React  |  Last: Java
-```
-
----
+**File:** `Unit1_Programs/Q5_tuple_methods.py`
+Demonstrates tuple concatenation, `in`, `len()`, and index access.
 
 ### Q6 — Dictionary Methods Demo
-**File:** `Q6_dictionary_methods.py`  
-Demonstrates dictionary operations on a student record: direct key access, `get()`, value mutation, and `len()`.
-
-```
-student = {'name': 'Rahul', 'course': 'MCA', 'semester': 3, 'marks': 85}
-After update: semester → 4, marks → 90
-```
-
----
+**File:** `Unit1_Programs/Q6_dictionary_methods.py`
+Demonstrates `get()`, value mutation, and `len()` on a student record dict.
 
 ### Q7 — Menu-Driven Calculator
-**File:** `Q7_calculator_menu.py`  
-A menu-driven calculator with four operations defined as separate functions. Division includes a zero-division guard.
-
-```
-Menu:  1. Addition  2. Subtraction  3. Multiplication  4. Division
-
-Input:  Choice = 1, Num1 = 15, Num2 = 10
-Output: Addition = 25
-```
-
----
+**File:** `Unit1_Programs/Q7_calculator_menu.py`
+Four arithmetic operations as separate functions; division guards against zero.
 
 ### Q8 — Percentage and Grade Calculator
-**File:** `Q8_percentage_grade.py`  
-Accepts marks for 3 subjects, computes the average percentage, and assigns a letter grade.
+**File:** `Unit1_Programs/Q8_percentage_grade.py`
 
 | Percentage | Grade |
 |-----------|-------|
@@ -463,10 +276,180 @@ Accepts marks for 3 subjects, computes the average percentage, and assigns a let
 | ≥ 40      | E     |
 | < 40      | F     |
 
+---
+
+## 📒 Unit 2 — Assignment 2
+
+> **Topic:** Lists, Tuples, Strings, Arrays
+
+### A2 Q1 — List Operations with `range()`
+**File:** `Unit2_Programs/A2_Q1_list_operations.py`
+Creates a list of 10 integers using `range()`. Covers indexing, slicing, concatenation, repetition, membership, all list methods, sorting, aliasing vs cloning, `max()`/`min()`/`len()`.
+
+### A2 Q2 — Student List and Nested List
+**File:** `Unit2_Programs/A2_Q2_student_list.py`
+Search, sort, add/remove in a name list (`list1`). Finds highest marks and average from a nested list (`list2`).
+
+### A2 Q3 — Tuple Operations
+**File:** `Unit2_Programs/A2_Q3_tuple_operations.py`
+Indexing, slicing, concatenation, repetition, membership, `max()`/`min()`/`len()`, `count()`, `index()` with `ValueError` handling.
+
+### A2 Q4 — String Operations
+**File:** `Unit2_Programs/A2_Q4_string_operations.py`
+Indexing, slicing, repetition, concatenation, membership (`in`/`not in`), comparison operators, `upper()`/`lower()`.
+
+### A2 Q5 — String Methods
+**File:** `Unit2_Programs/A2_Q5_string_methods.py`
+`lstrip()`/`rstrip()`/`strip()`, `find()`/`index()`, `count()`, `replace()`, `split()`/`join()`, immutability demo, alphabetical sort.
+
+### A2 Q6 — Array Module Operations
+**File:** `Unit2_Programs/A2_Q6_array_operations.py`
+Uses `array` module. Covers indexing, slicing, `insert()`, `remove()`, `pop()`, search, membership, `max()`/`min()`/`len()`, `reverse()`.
+
+---
+
+## 📕 Unit 3 — Assignment 3
+
+> **Topic:** Advanced Lists, Tuples, Dictionaries, Functions, Recursion, Lambda
+
+### A3 Q1 — Second Largest and Second Smallest
+**File:** `Unit3_Programs/A3_Q1_second_largest_smallest.py`
+Finds second-largest and second-smallest from a list using `sorted()` and `set()`.
 ```
-Input:  85, 90, 78
-Output: Total = 253 | Percentage = 84.33% | Grade = A
+[45,12,78,34,89,23,56,7,90,11] → Second Smallest: 11 | Second Largest: 89
 ```
+
+### A3 Q2 — Remove Duplicates
+**File:** `Unit3_Programs/A3_Q2_remove_duplicates.py`
+Removes duplicate elements while preserving order using `dict.fromkeys()`.
+```
+[10,20,30,20,40,10,50] → [10,20,30,40,50]
+```
+
+### A3 Q3 — List Aliasing and Cloning
+**File:** `Unit3_Programs/A3_Q3_list_alias_clone.py`
+Demonstrates that an alias shares the same object (changes affect original) while a clone `[:]` is independent.
+
+### A3 Q4 — Nested Lists
+**File:** `Unit3_Programs/A3_Q4_nested_lists.py`
+Creates and accesses nested lists (student records and a 3×3 matrix) using 2D indexing.
+
+### A3 Q5 — Tuple Max, Min, Sum
+**File:** `Unit3_Programs/A3_Q5_tuple_max_min_sum.py`
+Finds `max()`, `min()`, `sum()`, `len()`, and average of a tuple of marks.
+
+### A3 Q6 — Dictionary Insertion, Deletion, Update
+**File:** `Unit3_Programs/A3_Q6_dictionary_operations.py`
+Performs insert, update (`dict[key] = value`), and `del` on a student marks dictionary.
+
+### A3 Q7 — Sort Dictionary by Value
+**File:** `Unit3_Programs/A3_Q7_sort_dictionary_by_value.py`
+Sorts a dictionary by its values in ascending and descending order using `sorted()` with a lambda key.
+
+### A3 Q8 — Merge Two Dictionaries
+**File:** `Unit3_Programs/A3_Q8_merge_dictionaries.py`
+Merges two dictionaries; values for common keys are added together.
+```
+{'a':10,'b':20} + {'b':5,'d':40} → {'a':10,'b':25,'d':40}
+```
+
+### A3 Q9 — List of Tuples to Dictionary
+**File:** `Unit3_Programs/A3_Q9_tuples_to_dictionary.py`
+Converts a list of `(key, value)` tuples into a dictionary using `dict()`.
+
+### A3 Q10 — `*args` and `**kwargs`
+**File:** `Unit3_Programs/A3_Q10_args_kwargs.py`
+Demonstrates variable-length positional arguments (`*args`) and keyword arguments (`**kwargs`).
+
+### A3 Q11 — Factorial Using Recursion
+**File:** `Unit3_Programs/A3_Q11_factorial_recursion.py`
+Recursive factorial. Base case: `n == 0 or n == 1`.
+```
+factorial(5) = 120
+```
+
+### A3 Q12 — Fibonacci Using Recursion
+**File:** `Unit3_Programs/A3_Q12_fibonacci_recursion.py`
+Generates first N Fibonacci terms using a recursive function.
+```
+0 1 1 2 3 5 8 13 21 34
+```
+
+### A3 Q13 — Filter Even Numbers with Lambda
+**File:** `Unit3_Programs/A3_Q13_filter_even_lambda.py`
+Uses `filter()` with a `lambda` to extract even and odd numbers from a list.
+
+---
+
+## 📓 Unit 4 — Assignment 4
+
+> **Topic:** OOP — Classes, Inheritance, Polymorphism, Operator Overloading
+
+### A4 Q1 — Electric Vehicle (Inheritance)
+**File:** `Unit4_Programs/A4_Q1_electric_vehicle.py`
+`Vehicle` base class → `ElectricVehicle` child with `battery_capacity` and `price`. Creates 3 objects and displays the one with highest battery capacity.
+
+### A4 Q2 — Temperature Class
+**File:** `Unit4_Programs/A4_Q2_temperature_class.py`
+Demonstrates all three method types:
+- **Instance method** — converts Celsius to Fahrenheit
+- **Class method** — displays measurement unit
+- **Static method** — checks if temperature is below freezing
+
+### A4 Q3 — Polygon and Shapes (Inheritance)
+**File:** `Unit4_Programs/A4_Q3_polygon_inheritance.py`
+Base class `Polygon` → derived classes `Triangle`, `Rectangle`, `Square`, each with an `area()` method.
+
+### A4 Q4 — Savings Account (Inheritance + Constructor)
+**File:** `Unit4_Programs/A4_Q4_savings_account.py`
+`Account` → `SavingsAccount` using `super().__init__()` to chain constructors.
+
+### A4 Q5 — Multilevel Inheritance
+**File:** `Unit4_Programs/A4_Q5_multilevel_inheritance.py`
+`Person` → `Employee` → `Manager`. Displays all attributes through the Manager object.
+
+### A4 Q6 — Multiple Inheritance (Inventory)
+**File:** `Unit4_Programs/A4_Q6_multiple_inheritance_inventory.py`
+`Product` + `Supplier` → `Inventory` inherits both parent classes.
+
+### A4 Q7 — Developer and Tester
+**File:** `Unit4_Programs/A4_Q7_developer_tester.py`
+`Employee` base → `Developer` (programming language) and `Tester` (testing tool) derived classes.
+
+### A4 Q8 — Laptop with `super()`
+**File:** `Unit4_Programs/A4_Q8_laptop_super.py`
+`Device` → `Laptop` using `super()` to initialize parent attributes.
+
+### A4 Q9 — Payment Method Override
+**File:** `Unit4_Programs/A4_Q9_payment_override.py`
+`Payment.make_payment()` overridden by `CreditCardPayment` and `UPIPayment`.
+
+### A4 Q10 — Duck Typing
+**File:** `Unit4_Programs/A4_Q10_duck_typing.py`
+`EmailNotification` and `SMSNotification` both have `send()`. A common function calls `send()` on any object passed to it.
+
+### A4 Q11 — Time Operator Overloading (`+`)
+**File:** `Unit4_Programs/A4_Q11_time_operator_overload.py`
+`Time` class overloads `__add__` to add two time objects with carry-over from minutes to hours.
+```
+2h 45m + 1h 30m = 4h 15m
+```
+
+### A4 Q12 — Shopping Cart Operator Overloading
+**File:** `Unit4_Programs/A4_Q12_shopping_cart_operator.py`
+`ShoppingCart` overloads `+` to combine items and total prices of two carts.
+
+### A4 Q13 — Transport Fare Override
+**File:** `Unit4_Programs/A4_Q13_transport_fare.py`
+`Transport.calculate_fare()` overridden by `Bus` (flat rate) and `Taxi` (base fare + per km).
+
+### A4 Q14 — Area Calculator with Default Arguments
+**File:** `Unit4_Programs/A4_Q14_area_calculator_default_args.py`
+`calculate_area(length, breadth=None)` — one argument calculates square area, two arguments calculate rectangle area.
+
+### A4 Q15 — Polymorphism with Payment Classes
+**File:** `Unit4_Programs/A4_Q15_polymorphism_payment.py`
+`CashPayment`, `CardPayment`, `UPIPayment` each have `process_payment()`. Polymorphism demonstrated by calling the same method on different objects in a loop.
 
 ---
 
@@ -475,132 +458,27 @@ Output: Total = 253 | Percentage = 84.33% | Grade = A
 | Concept | Programs |
 |---------|----------|
 | `eval()`, expressions | P1 |
-| Dictionaries | P2, P18, Q6 |
+| Dictionaries | P2, P18, Q6, A3-Q6, A3-Q7, A3-Q8, A3-Q9 |
 | if / elif / else | P3, P4, Q1, Q3, Q8 |
 | while loops | P5, P7, P8, P13, P17, P21 |
 | for loops | P6, P11, P15, P16, P19, P22, P24 |
 | `datetime` module | P9, P10 |
 | File I/O | P12 |
-| String manipulation | P14, P18 |
+| String manipulation | P14, P18, A2-Q4, A2-Q5 |
 | Functions | P21, P23, P25, Q7 |
-| Recursion | P23 |
-| Lists | Q4 |
-| Tuples | Q5 |
-| Menu-driven programs | Q2, Q7 |
-
----
-
-## 📙 Assignment 2 — MCA240102 Python Programming
-
-> **Course:** MCA240102 — Python Programming  
-> **Assignment:** 2
-
----
-
-### Q1 — List Operations with `range()`
-
-Create a list of ten integers using `range()` and perform the following:
-
-| Part | Operation |
-|------|-----------|
-| a | Display the list; access elements using positive indexing, negative indexing, and slicing |
-| b | Update an element at a user-specified index |
-| c | List concatenation using `+` and repetition using `*` |
-| d | Check membership using `in` and `not in` |
-| e | Apply list methods: `append()`, `insert()`, `remove()`, `pop()`, `reverse()`, `count()` |
-| f | Sort in ascending and descending order using `sort()` and `sorted()` |
-| g | Create an alias and a clone of the list; modify one element and demonstrate the difference |
-| h | Display maximum, minimum, and length using `max()`, `min()`, `len()` |
-
-**Concepts:** List creation, indexing, slicing, built-in list methods, aliasing vs cloning.
-
----
-
-### Q2 — Student List and Nested List Operations
-
-Create `list1` (five student names) and `list2` (nested list of names + marks for at least five students). Perform:
-
-| Part | Operation |
-|------|-----------|
-| a | Accept a name from user; search in `list1` and display index if found, else show a message |
-| b | Sort names alphabetically in ascending and descending order using `sort()` and `sorted()` |
-| c | Add a new student name, insert at a specified position, and remove a student name |
-| d | Display all student records using a loop (`list2`) |
-| e | Find the student with highest marks and calculate average marks (`list2`) |
-| f | Display number of student records using `len()` (`list2`) |
-
-**Concepts:** Nested lists, linear search, sorting, `max()` with key, average calculation.
-
----
-
-### Q3 — Tuple Operations
-
-Create a tuple of at least ten values including repeated numeric values. Perform:
-
-| Part | Operation |
-|------|-----------|
-| a | Display the tuple; access elements using positive indexing, negative indexing, and slicing |
-| b | Tuple concatenation using `+` and repetition using `*` |
-| c | Check membership using `in` and `not in` |
-| d | Find maximum, minimum, and length using `max()`, `min()`, `len()` |
-| e | Count occurrences of a user-input value using `count()` |
-| f | Search for a specified element using `index()`; handle `ValueError` if not found |
-
-**Concepts:** Tuple immutability, indexing, slicing, `count()`, `index()`, exception handling.
-
----
-
-### Q4 — String Operations
-
-Accept two strings from the user. Perform:
-
-| Part | Operation |
-|------|-----------|
-| a | Display strings and their lengths using `len()` |
-| b | Access characters using positive and negative indexing |
-| c | Extract substrings using slicing |
-| d | Repeat a string using `*` and concatenate two strings using `+` |
-| e | Check if a character or substring exists using `in` and `not in` |
-| f | Compare two strings using `==`, `!=`, `<`, `>` |
-| g | Convert to uppercase and lowercase using `upper()` and `lower()` |
-
-**Concepts:** String indexing, slicing, operators, comparison, built-in string methods.
-
----
-
-### Q5 — Sentence/String Methods
-
-Accept a sentence from the user and perform:
-
-| Part | Operation |
-|------|-----------|
-| a | Remove leading/trailing spaces using `lstrip()`, `rstrip()`, `strip()` |
-| b | Search for a substring using `find()` and `index()`; handle cases where substring is not found |
-| c | Count occurrences of a specified word using `count()` |
-| d | Replace a word or character using `replace()` |
-| e | Split the sentence into words using `split()` and join them using `join()` |
-| f (extra) | Demonstrate string immutability by attempting to modify a character; explain why it fails. Sort words alphabetically |
-
-**Concepts:** String methods, immutability, `split()`/`join()`, `find()` vs `index()`, `ValueError` handling.
-
----
-
-### Q6 — Array Module Operations
-
-Use Python's `array` module to create an integer array of at least eight elements. Perform:
-
-| Part | Operation |
-|------|-----------|
-| a | Display the array; access elements using indexing and slicing |
-| b | Insert a new element at a specified position using `insert()` |
-| c | Remove a specified element using `remove()` and remove the last element using `pop()` |
-| d | Search for an element and display its index if found; otherwise show a message |
-| e | Check membership using `in` and `not in` |
-| f | Display maximum, minimum, and length of the array |
-| g | Reverse the array and display the final result |
-
-**Concepts:** `array` module, typed arrays, `insert()`, `remove()`, `pop()`, membership testing, reversal.
-
----
-
-> **Files:** All 6 programs are located in `Unit1_Programs/` with the naming convention `A2_Q<n>_<topic>.py`.
+| Recursion | P23, A3-Q11, A3-Q12 |
+| `*args` / `**kwargs` | A3-Q10 |
+| `lambda` / `filter()` | A3-Q13 |
+| Lists | Q4, A2-Q1, A2-Q2, A3-Q1, A3-Q2, A3-Q3, A3-Q4 |
+| Tuples | Q5, A2-Q3, A3-Q5, A3-Q9 |
+| `array` module | A2-Q6 |
+| Classes & Objects | A4-Q1 to A4-Q15 |
+| Inheritance (single) | A4-Q1, A4-Q3, A4-Q4, A4-Q7, A4-Q8, A4-Q9, A4-Q13 |
+| Inheritance (multilevel) | A4-Q5 |
+| Inheritance (multiple) | A4-Q6 |
+| `super()` | A4-Q4, A4-Q5, A4-Q8 |
+| Instance / Class / Static methods | A4-Q2 |
+| Polymorphism & Method overriding | A4-Q9, A4-Q13, A4-Q15 |
+| Duck typing | A4-Q10 |
+| Operator overloading | A4-Q11, A4-Q12 |
+| Default arguments | A4-Q14 |
