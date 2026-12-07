@@ -1,16 +1,16 @@
-# This is a sample Python script.
+# Check whether a number is an Armstrong number or not
 
-# Press Ctrl+F5 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+num = int(input("Enter a number: "))
+temp = num
+length = len(str(temp))
+total = 0
 
+while temp > 0:
+    digit = temp % 10
+    total = total + digit ** length
+    temp = temp // 10
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press F9 to toggle the breakpoint.
-
-
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+if total == num:
+    print("The number is a perfect number")
+else:
+    print("The number is not a perfect number")

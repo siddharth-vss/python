@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Table Name Updater</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f6fc;
+  margin: 0;
+  padding: 30px 16px;
+  color: #182238;
+}
+
+main {
+  max-width: 720px;
+  margin: auto;
+  background: white;
+  padding: 28px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px #0001;
+}
+
+h1 { font-size: 27px; margin-top: 0; }
+p { line-height: 1.6; color: #526078; }
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 20px 0 8px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccd4e0;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  background: #2457d6;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled { opacity: .6; cursor: wait; }
+
+.note {
+  background: #eef4ff;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-top: 18px;
+}
+
+#status {
+  margin-top: 18px;
+  white-space: pre-wrap;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.success { color: #087443; }
+.error { color: #b42318; }
+
+.small {
+  font-size: 13px;
+  color: #64748b;
+}
+
+@media(max-width: 550px) {
+  main { padding: 20px; }
+  h1 { font-size: 23px; }
+}
+</style>
+</head>
+
+<body>
+<main>
+  <h1>Word Table Name Updater</h1>
+
+  <p>
+    Upload your assignment, enter your roll number, and generate
+    a new Word document with updated SQL table names.
+  </p>
+
+  <label for="file">1. Select Word document (.docx)</label>
+  <input
+    type="file"
+    id="file"
+    accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+  >
+
+  <label for="roll">2. Enter your roll number</label>
+  <input
+    type="text"
+    id="roll"
+    placeholder="Example: 1071"
+    autocomplete="off"
+  >
+
+  <div class="note">
+    <strong>Example changes</strong><br>
+    Department → Department_1071<br>
+    Student → Student_1071<br>
+    Faculty → Faculty_1071<br><br>
+    The tool updates recognized SQL table references, including
+    CREATE TABLE, INSERT INTO, REFERENCES, UPDATE, FROM and JOIN.
+    Existing text runs are preserved to help maintain the original
+    query formatting.
+  </div>
+
+  <button id="generate" type="button">
+    Generate Updated Word File
+  </button>
+
+  <div id="status" role="status" aria-live="polite"></div>
+
+  <p class="small">
+    Your original file is not overwritten. This tool runs in your
+    browser and requires an internet connection to load JSZip.
+    Review the generated document before submitting it.
+  </p>
+</main>
+
+<script>
+"use strict";
+
+const W =
+  "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+
+const button = document.getElementById("generate");
+const statusBox = document.getElementById("status");
+
+function setStatus(message, type = "") {
+  statusBox.className = type;
+  statusBox.textContent = message;
+}
+
+/*
+ * Find table identifiers in SQL statements.
+ * The returned positions refer to the concatenated text of a
+ * Word paragraph, which may contain multiple formatting runs.
+ */
+function findTableNames(text, roll) {
+  const regex =
+    /\b(CREATE\s+TABLE(?:\s+IF\s+NOT\s+EXISTS)?|INSERT\s+INTO|REFERENCES|UPDATE|FROM|JOIN|TABLE\s+NAME\s*[:=]?)\s+[`"'[]?([A-Za-z][A-Za-z0-9_]*)/gi;
+
+  const matches = [];
+
+  for (const match of text.matchAll(regex)) {
+    const name = match[2];
+
+    // Avoid adding the same suffix a second time.
+    if (name.endsWith("_" + roll)) {
+      continue;
+    }
+
+    const start =
+      match.index + match[0].lastIndexOf(name);
+
+    matches.push({
+      start: start,
+      end: start + name.length
+    });
+  }
+
+  // Right-to-left processing prevents changes to earlier positions.
+  matches.sort((a, b) => b.start - a.start);
+
+  return matches;
+}
+
+/*
+ * Insert the roll number into the existing Word text run that
+ * contains the end of a table name.
+ *
+ * This avoids moving the complete SQL paragraph into the first
+ * run, which was the cause of the previous formatting problem.
+ */
+function updateParagraph(paragraph, roll) {
+  const nodes = [
+    ...paragraph.getElementsByTagNameNS(W, "t")
+  ];
+
+  if (!nodes.length) {
+    return 0;
+  }
+
+  const originalText = nodes
+    .map(node => node.textContent || "")
+    .join("");
+
+  const matches = findTableNames(originalText, roll);
+
+  let changed = 0;
+
+  for (const match of matches) {
+    let position = 0;
+    let targetNode = null;
+    let localOffset = 0;
+
+    /*
+     * Locate the text run containing the end of the table name.
+     * This also works when the name spans more than one run.
+     */
+    for (const node of nodes) {
+      const value = node.textContent || "";
+      const nextPosition = position + value.length;
+
+      if (
+        match.end > position &&
+        match.end <= nextPosition
+      ) {
+        targetNode = node;
+        localOffset = match.end - position;
+        break;
+      }
+
+      position = nextPosition;
+    }
+
+    if (!targetNode) {
+      continue;
+    }
+
+    const currentText = targetNode.textContent || "";
+
+    /*
+     * Insert only the suffix. Existing runs and their formatting
+     * properties remain in place.
+     */
+    targetNode.textContent =
+      currentText.slice(0, localOffset) +
+      "_" + roll +
+      currentText.slice(localOffset);
+
+    // Preserve spaces in Word XML when necessary.
+    if (/^\s|\s$/.test(targetNode.textContent)) {
+      targetNode.setAttributeNS(
+        "http://www.w3.org/XML/1998/namespace",
+        "xml:space",
+        "preserve"
+      );
+    }
+
+    changed++;
+  }
+
+  return changed;
+}
+
+/*
+ * Process a Word XML document part without rebuilding paragraphs.
+ */
+function processXml(xmlText, roll) {
+  const parser = new DOMParser();
+
+  const doc = parser.parseFromString(
+    xmlText,
+    "application/xml"
+  );
+
+  if (doc.getElementsByTagName("parsererror").length) {
+    throw new Error("A Word XML section could not be read.");
+  }
+
+  const paragraphs = [
+    ...doc.getElementsByTagNameNS(W, "p")
+  ];
+
+  let changed = 0;
+
+  for (const paragraph of paragraphs) {
+    changed += updateParagraph(paragraph, roll);
+  }
+
+  return {
+    xml: new XMLSerializer().serializeToString(doc),
+    changed: changed
+  };
+}
+
+/*
+ * Main action: load DOCX, update recognized table references,
+ * and download a separate DOCX file.
+ */
+button.addEventListener("click", async () => {
+  let downloadUrl = null;
+
+  try {
+    if (!window.JSZip) {
+      throw new Error(
+        "JSZip did not load. Check your internet connection and reload the page."
+      );
+    }
+
+    const file = document.getElementById("file").files[0];
+    const roll = document.getElementById("roll").value.trim();
+
+    if (!file) {
+      throw new Error("Please select a Word .docx file.");
+    }
+
+    if (!file.name.toLowerCase().endsWith(".docx")) {
+      throw new Error(
+        "Please select a .docx file. PDF and old .doc files are not supported."
+      );
+    }
+
+    if (!/^[A-Za-z0-9-]+$/.test(roll)) {
+      throw new Error(
+        "Enter a valid roll number using letters, numbers or hyphens."
+      );
+    }
+
+    button.disabled = true;
+    button.textContent = "Processing...";
+    setStatus("Reading your Word document...");
+
+    const zip = await JSZip.loadAsync(file);
+
+    const paths = Object.keys(zip.files).filter(path =>
+      /^word\/(document|header\d+|footer\d+|footnotes|endnotes)\.xml$/.test(path)
+    );
+
+    if (!paths.includes("word/document.xml")) {
+      throw new Error(
+        "The selected file does not contain a standard Word document."
+      );
+    }
+
+    let total = 0;
+
+    for (const path of paths) {
+      const entry = zip.file(path);
+
+      if (!entry) {
+        continue;
+      }
+
+      setStatus("Updating " + path + "...");
+
+      const xmlText = await entry.async("string");
+      const result = processXml(xmlText, roll);
+
+      total += result.changed;
+
+      if (result.changed > 0) {
+        zip.file(path, result.xml);
+      }
+    }
+
+    if (total === 0) {
+      throw new Error(
+        "No recognizable table names were found. Check that your SQL contains table references such as CREATE TABLE, INSERT INTO, FROM or JOIN."
+      );
+    }
+
+    setStatus("Creating your updated Word file...");
+
+    const blob = await zip.generateAsync({
+      type: "blob",
+      mimeType:
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    });
+
+    downloadUrl = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = downloadUrl;
+
+    const baseName = file.name.replace(/\.docx$/i, "");
+    link.download = baseName + "_roll_" + roll + ".docx";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setStatus(
+      "Finished! Updated " + total +
+      " table-name occurrence(s).\n\n" +
+      "Your new Word file should be in your Downloads folder.\n" +
+      "Open it in Word and verify the query formatting and table names.",
+      "success"
+    );
+
+  } catch (error) {
+    setStatus("Error: " + error.message, "error");
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Generate Updated Word File";
+
+    if (downloadUrl) {
+      setTimeout(() => URL.revokeObjectURL(downloadUrl), 60000);
+    }
+  }
+});
+</script>
+</body>
+</html>

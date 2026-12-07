@@ -47,8 +47,10 @@ for record in list2:
 
 # e) Highest marks and average marks
 highest = max(list2, key=lambda x: x[1])
+lowest = min(list2, key=lambda x: x[1])
 average = sum(record[1] for record in list2) / len(list2)
 print("\nStudent with highest marks:", highest[0], "->", highest[1])
+print("Student with lowest marks:", lowest[0], "->", lowest[1])
 print("Average marks: {:.2f}".format(average))
 
 # f) Number of student records

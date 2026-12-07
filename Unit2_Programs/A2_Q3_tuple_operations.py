@@ -1,3 +1,4 @@
+
 # Assignment 2 - Q3
 # Tuple with at least ten values including repeated numeric values.
 

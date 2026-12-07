@@ -2,7 +2,6 @@
 # Use Python's array module to create an integer array and perform various operations.
 
 import array
-
 my_array = array.array('i', [15, 30, 45, 60, 75, 90, 105, 120])
 
 # a) Display array; indexing and slicing

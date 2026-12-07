@@ -51,7 +51,7 @@ print("sorted() descending:", sorted(data, reverse=True))
 # g) Alias vs Clone
 original = [1, 2, 3, 4, 5]
 alias = original
-clone = original[:]
+clone = original.copy()
 alias[0] = 99
 clone[1] = 88
 print("\nOriginal after alias[0]=99:", original)
