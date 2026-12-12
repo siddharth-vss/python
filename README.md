@@ -69,22 +69,29 @@ python/
 │   ├── A3_Q12_fibonacci_recursion.py
 │   └── A3_Q13_filter_even_lambda.py
 │
-└── Unit4_Programs/          → Assignment 4
-    ├── A4_Q1_electric_vehicle.py
-    ├── A4_Q2_temperature_class.py
-    ├── A4_Q3_polygon_inheritance.py
-    ├── A4_Q4_savings_account.py
-    ├── A4_Q5_multilevel_inheritance.py
-    ├── A4_Q6_multiple_inheritance_inventory.py
-    ├── A4_Q7_developer_tester.py
-    ├── A4_Q8_laptop_super.py
-    ├── A4_Q9_payment_override.py
-    ├── A4_Q10_duck_typing.py
-    ├── A4_Q11_time_operator_overload.py
-    ├── A4_Q12_shopping_cart_operator.py
-    ├── A4_Q13_transport_fare.py
-    ├── A4_Q14_area_calculator_default_args.py
-    └── A4_Q15_polymorphism_payment.py
+├── Unit4_Programs/          → Assignment 4
+│   ├── A4_Q1_electric_vehicle.py
+│   ├── A4_Q2_temperature_class.py
+│   ├── A4_Q3_polygon_inheritance.py
+│   ├── A4_Q4_savings_account.py
+│   ├── A4_Q5_multilevel_inheritance.py
+│   ├── A4_Q6_multiple_inheritance_inventory.py
+│   ├── A4_Q7_developer_tester.py
+│   ├── A4_Q8_laptop_super.py
+│   ├── A4_Q9_payment_override.py
+│   ├── A4_Q10_duck_typing.py
+│   ├── A4_Q11_time_operator_overload.py
+│   ├── A4_Q12_shopping_cart_operator.py
+│   ├── A4_Q13_transport_fare.py
+│   ├── A4_Q14_area_calculator_default_args.py
+│   └── A4_Q15_polymorphism_payment.py
+│
+└── Unit5_Programs/          → Assignment 5
+    ├── A5_Q1_division_exception.py
+    ├── A5_Q2_square_valueerror.py
+    ├── A5_Q3_multiple_exceptions.py
+    ├── A5_Q4_student_database.py
+    └── A5_Q5_company_department_menu.py
 ```
 
 ---
@@ -453,6 +460,75 @@ Base class `Polygon` → derived classes `Triangle`, `Rectangle`, `Square`, each
 
 ---
 
+---
+
+## 📔 Unit 5 — Assignment 5
+
+> **Topic:** Exception Handling, MySQL Database Connectivity
+
+### A5 Q1 — Division with Exception Handling
+**File:** `Unit5_Programs/A5_Q1_division_exception.py`
+Performs division and demonstrates `ZeroDivisionError` (divide by zero) and `ValueError` (non-numeric input) with three test cases.
+```
+10 / 2  → 5.0
+10 / 0  → ZeroDivisionError: division by zero
+"abc"/5 → ValueError: invalid literal for int() with base 10: 'abc'
+```
+
+### A5 Q2 — Square with ValueError Handling
+**File:** `Unit5_Programs/A5_Q2_square_valueerror.py`
+Accepts an integer and prints its square. Handles `ValueError` when a float string or non-numeric string is passed to `int()`.
+```
+"9"     → Square: 81
+"3.14"  → ValueError caught
+"hello" → ValueError caught
+```
+
+### A5 Q3 — Multiple Built-in Exceptions
+**File:** `Unit5_Programs/A5_Q3_multiple_exceptions.py`
+Demonstrates handling of four built-in exceptions in separate `try/except` blocks, plus a combined loop:
+
+| Exception | Trigger |
+|-----------|---------|
+| `ZeroDivisionError` | `100 / 0` |
+| `ValueError` | `int("xyz")` |
+| `IndexError` | `list[10]` on a 3-element list |
+| `KeyError` | accessing a missing dictionary key |
+
+### A5 Q4 — Student Database (MySQL)
+**File:** `Unit5_Programs/A5_Q4_student_database.py`
+Connects to MySQL (`college_db`), creates a `Student` table, and inserts 5 student records using `executemany()`. Displays all records after insertion.
+
+**Table:** `Student(student_id, name, course, semester, marks)`
+
+> Requires: `pip install mysql-connector-python` and MySQL running locally.
+
+### A5 Q5 — Company & Department Menu (MySQL)
+**File:** `Unit5_Programs/A5_Q5_company_department_menu.py`
+Full menu-driven MySQL application with two related tables and 9 operations:
+
+**Tables:**
+- `company(company_id, company_name, city, address, pincode)`
+- `department(dept_id, dept_name, company_id)` — foreign key to company
+
+**Menu Options:**
+
+| Option | Operation |
+|--------|-----------|
+| 1 | Insert company and department records |
+| 2 | Display all company records |
+| 3 | Display all department records |
+| 4 | Update company details |
+| 5 | Update department details |
+| 6 | Delete company record |
+| 7 | Delete department record |
+| 8 | Display company + departments (INNER JOIN) |
+| 9 | Exit |
+
+> Requires: `pip install mysql-connector-python`, MySQL running locally, and `CREATE DATABASE company_db;` executed first.
+
+---
+
 ## 🧠 Concepts Covered
 
 | Concept | Programs |
@@ -482,3 +558,7 @@ Base class `Polygon` → derived classes `Triangle`, `Rectangle`, `Square`, each
 | Duck typing | A4-Q10 |
 | Operator overloading | A4-Q11, A4-Q12 |
 | Default arguments | A4-Q14 |
+| Exception handling (`try/except`) | A5-Q1, A5-Q2, A5-Q3 |
+| `ZeroDivisionError`, `ValueError`, `IndexError`, `KeyError` | A5-Q3 |
+| MySQL connectivity (`mysql-connector-python`) | A5-Q4, A5-Q5 |
+| SQL — CREATE, INSERT, SELECT, UPDATE, DELETE, INNER JOIN | A5-Q4, A5-Q5 |
